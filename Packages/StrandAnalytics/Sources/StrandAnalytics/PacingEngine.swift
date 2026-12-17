@@ -46,7 +46,7 @@ public struct PacingConfig: Codable, Equatable, Sendable {
         activityBpm: Int = 80,
         exertionBpm: Int = 105,
         baseDailyBudget: Double = 15.0,
-        autoAdjustBudget: Double = true,
+        autoAdjustBudget: Bool = true,
         restPtsPerHour: Double = 0.0,
         activityPtsPerHour: Double = 1.0,
         exertionPtsPerHour: Double = 4.0,

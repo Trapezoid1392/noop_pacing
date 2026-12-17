@@ -300,7 +300,7 @@ private fun LivePacingGuardStrip(
             Box(Modifier.size(8.dp).background(zoneColor, CircleShape))
             Spacer(Modifier.width(8.dp))
             Text(
-                if (bpm != null) "$bpm BPM · $zoneLabel" else zoneLabel,
+                if (bpm != null) stringResource(R.string.pacing_live_bpm_zone, bpm, zoneLabel) else zoneLabel,
                 style = Forge.type.subhead.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.text,
                 modifier = Modifier.weight(1f),
@@ -486,9 +486,9 @@ private fun MorningStabilityRow(
         }
         if (editingOverride) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { onStepOverride(-1.0) }) { Text("-1 pt", color = Forge.colors.accent) }
-                Text("%.1f pts".format(summary.dailyBudget), style = Forge.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = Forge.colors.text)
-                TextButton(onClick = { onStepOverride(1.0) }) { Text("+1 pt", color = Forge.colors.accent) }
+                TextButton(onClick = { onStepOverride(-1.0) }) { Text(stringResource(R.string.pacing_step_minus_one), color = Forge.colors.accent) }
+                Text(stringResource(R.string.pacing_pts_value, summary.dailyBudget), style = Forge.type.subhead.copy(fontWeight = FontWeight.SemiBold), color = Forge.colors.text)
+                TextButton(onClick = { onStepOverride(1.0) }) { Text(stringResource(R.string.pacing_step_plus_one), color = Forge.colors.accent) }
                 Spacer(Modifier.weight(1f))
                 if (summary.budgetIsManualOverride) {
                     TextButton(onClick = onResetAuto) {

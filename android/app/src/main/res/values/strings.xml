@@ -9102,4 +9102,8 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="pacing_settings_auto_adjust" translatable="false">Auto-adjust from Morning Stability</string>
     <string name="pacing_settings_auto_adjust_help" translatable="false">Scales your daily budget (45%–110%) each morning using your HRV and resting heart rate vs baseline.</string>
     <string name="pacing_settings_link_detail" translatable="false">Limit %1$d BPM · %2$ds delay · every %3$ds</string>
+    <string name="pacing_live_bpm_zone" translatable="false">%1$d BPM · %2$s</string>
+    <string name="pacing_step_minus_one" translatable="false">-1 pt</string>
+    <string name="pacing_step_plus_one" translatable="false">+1 pt</string>
+    <string name="pacing_pts_value" translatable="false">%.1f pts</string>
 </resources>
