@@ -44,6 +44,7 @@ object CoreAlerts {
         val loops: Int,
         val episodeActive: Boolean,
         val state: CeilingState,
+        val breachElapsedSec: Int = 0,
     )
 
     /**
@@ -54,7 +55,7 @@ object CoreAlerts {
     fun hrCeiling(
         mode: String, allowedZone: Int, fixedBpm: Int, zoneLowerBpm: List<Double>, maxHr: Int,
         now: Long? = null, bpm: Int? = null, gate: Boolean = false, reminderMode: String = "standard",
-        state: CeilingState? = null,
+        state: CeilingState? = null, breachDwellSec: Int? = null, repeatIntervalSec: Int? = null,
     ): CeilingAnswer? {
         if (!SwiftCore.available) return null
         val args = JSONObject().put("mode", mode).put("allowedZone", allowedZone).put("fixedBpm", fixedBpm)
@@ -62,6 +63,8 @@ object CoreAlerts {
             .put("reminderMode", reminderMode)
         if (now != null) args.put("now", now)
         if (bpm != null) args.put("bpm", bpm)
+        if (breachDwellSec != null) args.put("breachDwellSec", breachDwellSec)
+        if (repeatIntervalSec != null) args.put("repeatIntervalSec", repeatIntervalSec)
         state?.json?.let { args.put("state", it) }
         val o = runCatching { JSONObject(SwiftCore.call("alerts.hrCeiling", args.toString()) ?: return null) }.getOrNull() ?: return null
         if (o.has("error")) return null
@@ -71,6 +74,7 @@ object CoreAlerts {
             cue = if (o.has("cue")) o.getString("cue") else null,
             loops = o.optInt("loops"), episodeActive = o.optBoolean("episodeActive"),
             state = CeilingState(o.optJSONObject("state")),
+            breachElapsedSec = o.optInt("breachElapsedSec", 0),
         )
     }
 }

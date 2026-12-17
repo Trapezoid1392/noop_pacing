@@ -3983,6 +3983,8 @@ class WhoopBleClient(
      *  intent; the effective want is window-gated through [continuousCaptureWantsNow] when "overnight
      *  only" is on, re-derived at every arm site. */
     @Volatile private var keepStreamForData = false
+    /** True while the always-on ME/CFS HR pacing alert needs continuous realtime HR streaming in the background. */
+    @Volatile private var pacingWantsRealtime = false
     /** Derived want: the realtime stream should be armed while EITHER a screen wants it OR the
      *  continuous-capture preference wants it. The keep-alive re-arms it so it can't lapse, and the
      *  post-bond branch arms it on connect. Recomputed inside [reconcileRealtime] and RE-DERIVED at the
@@ -8386,7 +8388,7 @@ class WhoopBleClient(
                     // #927: RE-DERIVE the want at arm time, never the precomputed [wantsRealtime]: that value
                     // can be up to a keep-alive tick (30 s) stale, and a reconnect just OUTSIDE the overnight
                     // window would re-arm the stream from it and stay armed until the next tick.
-                    val realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+                    val realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow() || pacingWantsRealtime
                     wantsRealtime = realtimeWantNow
                     if (realtimeWantNow) { realtimeArmed = true; realtimeArmedThisLink = true; send(CommandNumber.TOGGLE_REALTIME_HR, byteArrayOf(1)) }
                     // #2384: start the live-stream keep-alive HERE, on the hello-acked branch, exactly as the
@@ -9911,7 +9913,7 @@ class WhoopBleClient(
         // edge correctly (the strap forgot the toggle across the disconnect; reset() cleared realtimeArmed).
         // #927: RE-DERIVE the want at arm time (same reasoning as the 5/MG post-bond arm): a reconnect
         // outside the overnight window must not arm the stream from a stale precomputed [wantsRealtime].
-        val realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+        val realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow() || pacingWantsRealtime
         wantsRealtime = realtimeWantNow
         if (realtimeWantNow) { realtimeArmed = true; realtimeArmedThisLink = true; send(CommandNumber.TOGGLE_REALTIME_HR, byteArrayOf(1)) }
     }
@@ -10081,7 +10083,7 @@ class WhoopBleClient(
                 // edge; Android never arms the R10/R11 flood, so the toggle is the whole stop). A
                 // window-open tick re-arms on the false→true edge. Runs for BOTH families: send() routes
                 // the 5/MG toggle with puffin framing. Mirrors the iOS keep-alive re-derivation.
-                val captureWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+                val captureWantNow = screenWantsRealtime || continuousCaptureWantsNow() || pacingWantsRealtime
                 if (wantsRealtime != captureWantNow && keepStreamForData && !screenWantsRealtime) {
                     log(
                         if (captureWantNow) "Continuous HRV: overnight window opened; arming the realtime stream (#927)"
@@ -10302,7 +10304,7 @@ class WhoopBleClient(
             handler.post { reconcileRealtime() }
             return
         }
-        val want = screenWantsRealtime || continuousCaptureWantsNow()
+        val want = screenWantsRealtime || continuousCaptureWantsNow() || pacingWantsRealtime
         wantsRealtime = want   // the keep-alive + post-bond arm-on-connect read this derived value
         if (want == realtimeArmed) return                          // no edge — nothing to send
         if (connectedFamily != DeviceFamily.WHOOP4 && !_state.value.bonded) return   // can't reach the strap yet
@@ -10312,6 +10314,12 @@ class WhoopBleClient(
         // for 5/MG). A screen re-entry blanks its own smoothing window in the view-model, not here.
         send(CommandNumber.TOGGLE_REALTIME_HR, byteArrayOf(if (want) 1.toByte() else 0.toByte()))
         refreshConnectionPriority()   // #477: live-HR on → HIGH, off → back to idle. No-op unless enabled.
+    }
+
+    /** Hold or release the realtime-HR stream for the always-on ME/CFS HR pacing alert. */
+    fun setPacingRealtimeWanted(want: Boolean) {
+        pacingWantsRealtime = want
+        reconcileRealtime()
     }
 
     /** Make the strap advertise as a standard BLE HR sensor. WHOOP 4 uses its reversible

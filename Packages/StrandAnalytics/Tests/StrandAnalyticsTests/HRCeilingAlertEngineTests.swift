@@ -92,4 +92,23 @@ final class HRCeilingAlertEngineTests: XCTestCase {
         XCTAssertEqual(HRCeilingAlertEngine.profileZoneCeiling(zoneSet: zones, allowedZone: 4), 184)
         XCTAssertNil(HRCeilingAlertEngine.profileZoneCeiling(zoneSet: zones, allowedZone: 5))
     }
+
+    func test_pacing_mode_waits_90s_then_repeats_every_15s_unbounded() {
+        var engine = HRCeilingAlertEngine()
+        for second in 0..<90 {
+            XCTAssertNil(engine.update(now: second, bpm: 112, ceilingBPM: 105, enabled: true, reminderMode: .pacing))
+            XCTAssertFalse(engine.episodeActive)
+        }
+        XCTAssertEqual(engine.update(now: 90, bpm: 112, ceilingBPM: 105, enabled: true, reminderMode: .pacing), .warning)
+        XCTAssertTrue(engine.episodeActive)
+
+        var repeatTimes: [Int] = []
+        for second in 91...165 {
+            if engine.update(now: second, bpm: 112, ceilingBPM: 105, enabled: true, reminderMode: .pacing) == .warning {
+                repeatTimes.append(second)
+            }
+        }
+        XCTAssertEqual(repeatTimes, [105, 120, 135, 150, 165])
+        XCTAssertEqual(engine.warningCount, 6)
+    }
 }

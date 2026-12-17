@@ -9045,4 +9045,61 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="forge_sl_graph_no_hr">No heart-rate detail for this night</string>
     <string name="fsp1_vo2_back_to_auto">Back to Auto</string>
     <string name="l10n_app_changelog_calmer_with_your_phone_s_alarm_4314197a">Calmer, with your phone\'s alarm</string>
+
+    <!-- ME/CFS Health Maintenance Pacing -->
+    <string name="pacing_card_title" translatable="false">DAILY ENERGY BUDGET</string>
+    <string name="pacing_pts_remaining_of" translatable="false">/ %.1f pts left</string>
+    <string name="pacing_status_on_pace" translatable="false">On Pace</string>
+    <string name="pacing_status_pace_ahead" translatable="false">Slow Down</string>
+    <string name="pacing_status_over_budget" translatable="false">Over Budget</string>
+    <string name="pacing_zone_rest" translatable="false">Rest</string>
+    <string name="pacing_zone_activity" translatable="false">Activity</string>
+    <string name="pacing_zone_exertion" translatable="false">Over-Exertion</string>
+    <string name="pacing_guard_waiting_hr" translatable="false">Waiting for live HR…</string>
+    <string name="pacing_guard_disconnected" translatable="false">Strap disconnected</string>
+    <string name="pacing_guard_limit_chip" translatable="false">Limit %1$d BPM</string>
+    <string name="pacing_guard_off" translatable="false">Guard off</string>
+    <string name="pacing_guard_vibrating_now" translatable="false">Above %1$d BPM — vibrating every 15s until in range</string>
+    <string name="pacing_guard_breach_countdown" translatable="false">Above limit: %1$ds / %2$ds before vibration</string>
+    <string name="pacing_chart_wake" translatable="false">%1$d:00</string>
+    <string name="pacing_chart_ideal_now" translatable="false">Ideal now: %.1f pts</string>
+    <string name="pacing_chart_bed" translatable="false">%1$d:00</string>
+    <string name="pacing_stability_5" translatable="false">Optimal</string>
+    <string name="pacing_stability_4" translatable="false">Stable</string>
+    <string name="pacing_stability_3" translatable="false">Mild Strain</string>
+    <string name="pacing_stability_2" translatable="false">Reduced</string>
+    <string name="pacing_stability_1" translatable="false">Rest Day</string>
+    <string name="pacing_stability_headline" translatable="false">Morning Stability %1$d/5 · %2$s</string>
+    <string name="pacing_stability_pending" translatable="false">Morning Stability · Awaiting baseline</string>
+    <string name="pacing_budget_auto_note" translatable="false">Auto-adjusted (%1$d%% of base) → %2$.1f pts today</string>
+    <string name="pacing_budget_manual_note" translatable="false">Manual override active → %.1f pts today</string>
+    <string name="pacing_budget_base_note" translatable="false">Base daily budget → %.1f pts today</string>
+    <string name="pacing_adjust_today" translatable="false">Adjust</string>
+    <string name="pacing_done" translatable="false">Done</string>
+    <string name="pacing_use_auto" translatable="false">Use Auto</string>
+    <string name="pacing_fgs_title_over_limit" translatable="false">HR Over Pacing Limit</string>
+    <string name="pacing_fgs_detail_vibrating" translatable="false">Over %1$d BPM · Vibrating every 15s</string>
+    <string name="pacing_fgs_detail_budget" translatable="false">%1$.1f / %2$.1f pts left</string>
+    <string name="pacing_settings_title" translatable="false">ME/CFS Pacing &amp; Alerts</string>
+    <string name="pacing_settings_alert_section" translatable="false">Always-On HR Vibration Guard</string>
+    <string name="pacing_settings_alert_blurb" translatable="false">Continuously monitors your WHOOP heart rate in the background and vibrates your band when you stay above your safe threshold.</string>
+    <string name="pacing_settings_alert_toggle" translatable="false">Always-on HR ceiling vibration</string>
+    <string name="pacing_settings_alert_help" translatable="false">Vibrates after %1$ds above limit, then repeats every %2$ds until heart rate returns to range.</string>
+    <string name="pacing_settings_exertion_bpm" translatable="false">Over-exertion ceiling</string>
+    <string name="pacing_settings_dwell_sec" translatable="false">Trigger delay</string>
+    <string name="pacing_settings_repeat_sec" translatable="false">Repeat vibration every</string>
+    <string name="pacing_settings_haptic_loops" translatable="false">Vibration pulse strength</string>
+    <string name="pacing_settings_confirm_recovery" translatable="false">Gentle tap when back in range</string>
+    <string name="pacing_settings_confirm_recovery_help" translatable="false">Send a single short vibration once your heart rate settles safely below the limit.</string>
+    <string name="pacing_settings_test_buzz" translatable="false">Test strap vibration</string>
+    <string name="pacing_settings_budget_section" translatable="false">Daily Energy Budget (PacePoints)</string>
+    <string name="pacing_settings_budget_blurb" translatable="false">Tracks energy spent across Rest (0 pts/hr), Activity (1 pt/hr), and Over-Exertion (4 pts/hr) zones.</string>
+    <string name="pacing_settings_activity_bpm" translatable="false">Activity zone starts at</string>
+    <string name="pacing_settings_zone_summary_rest" translatable="false">Rest &lt;%1$d</string>
+    <string name="pacing_settings_zone_summary_act" translatable="false">Activity %1$d–%2$d</string>
+    <string name="pacing_settings_zone_summary_ex" translatable="false">Exertion %1$d+</string>
+    <string name="pacing_settings_base_budget" translatable="false">Base daily budget</string>
+    <string name="pacing_settings_auto_adjust" translatable="false">Auto-adjust from Morning Stability</string>
+    <string name="pacing_settings_auto_adjust_help" translatable="false">Scales your daily budget (45%–110%) each morning using your HRV and resting heart rate vs baseline.</string>
+    <string name="pacing_settings_link_detail" translatable="false">Limit %1$d BPM · %2$ds delay · every %3$ds</string>
 </resources>

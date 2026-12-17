@@ -4245,6 +4245,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * ceiling (the start of Zone 5) fires at the same place. Unverified without a strap.
      */
     private fun coachZone(state: LiveState) {
+        // When the always-on ME/CFS HR pacing alert is active, WhoopConnectionService is the sole owner of
+        // wrist ceiling haptics so we never double-buzz the strap.
+        if (PacingPrefs.alertEnabled(appContext)) return
         val hr = _bpm.value?.takeIf { state.bonded && state.worn }
         hrCeilingMonitor.onSample(
             scope = viewModelScope, profile = profileStore, bpm = hr, nowSec = System.currentTimeMillis() / 1000L,

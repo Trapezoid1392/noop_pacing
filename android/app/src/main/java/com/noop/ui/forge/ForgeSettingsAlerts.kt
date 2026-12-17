@@ -78,6 +78,16 @@ import java.util.Locale
 /** Strap Actions: Double-tap, Haptics and Haptic coaching, as iOS orders them, then Android's nap detection. */
 @Composable
 internal fun StrapActionsSection(viewModel: AppViewModel, onOpen: (ForgeSettingsSub) -> Unit) {
+    SettingsCard(stringResource(R.string.pacing_settings_title), stringResource(R.string.pacing_settings_alert_blurb),
+                 active = com.noop.ui.PacingPrefs.alertEnabled(LocalContext.current)) {
+        LinkRow(stringResource(R.string.pacing_settings_title),
+                stringResource(R.string.pacing_settings_link_detail,
+                               com.noop.ui.PacingPrefs.exertionBpm(LocalContext.current),
+                               com.noop.ui.PacingPrefs.breachDwellSec(LocalContext.current),
+                               com.noop.ui.PacingPrefs.repeatIntervalSec(LocalContext.current))) {
+            onOpen(ForgeSettingsSub.Pacing)
+        }
+    }
     DoubleTapCard(viewModel)
     HapticsCard()
     HapticCoachingCard(viewModel)

@@ -221,6 +221,7 @@ internal val HUB_GROUPS = listOf(
  * title; [closes] marks the classic screens that draw their own close button and fill the page.
  */
 enum class ForgeSettingsSub(val titleRes: Int, val cards: Set<ClassicSettingsCard>? = null, val closes: Boolean = false) {
+    Pacing(R.string.pacing_settings_title),
     StepsCalibration(R.string.l10n_settings_screen_steps_estimate_ce7a604d, closes = true),
     StrapConnection(R.string.fsw8_strap_conn_title),
     HeartRateSharing(R.string.fsp2_hrs_title),
@@ -784,6 +785,7 @@ private fun SubScreen(sub: ForgeSettingsSub, viewModel: AppViewModel, onBack: ()
             PageTitle(stringResource(R.string.donation_title), onBack)
             RawDonationSection()
         }
+        ForgeSettingsSub.Pacing -> ForgePacingSettingsPage(viewModel, onBack)
         ForgeSettingsSub.WristAlerts -> Hosted(stringResource(sub.titleRes), onBack) { NotificationsSettingsScreen(viewModel) }
         ForgeSettingsSub.NapDetection -> Hosted(stringResource(sub.titleRes), onBack) { AutomationsScreen(viewModel, AutomationsScope.NapDetection) }
         ForgeSettingsSub.Rhythm -> Hosted(stringResource(sub.titleRes), onBack) { com.noop.ui.RhythmRoute(viewModel) }

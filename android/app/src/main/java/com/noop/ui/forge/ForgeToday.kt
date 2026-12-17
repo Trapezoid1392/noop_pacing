@@ -539,6 +539,14 @@ fun ForgeTodayScreen(padding: PaddingValues, width: ForgeWidth, viewModel: AppVi
                        effort = scores?.effort ?: d.effort)
             }
             androidx.compose.runtime.SideEffect { pinnedScores = listOf(heroDay.charge, heroDay.effort, heroDay.rest) }
+            // Health-maintenance ME/CFS Pacing Hero Card (Visible-style PacePoints + always-on HR guard).
+            ForgePacingHeroCard(
+                shown = shown,
+                isToday = shown == today,
+                model = model,
+                viewModel = viewModel,
+                onOpenSettings = { helpSettingsSub = ForgeSettingsSub.Pacing },
+            )
             Hero(heroDay, width, onHold = { editingWidgets = true }, viewModel = viewModel,
                  // The rings keep more room under them than an ordinary section break, as on iOS, so the
                  // chamber reads as the page's head rather than as the first of a list.

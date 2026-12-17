@@ -238,6 +238,11 @@ class WhoopConnectionService : Service() {
     /** The smart-alarm HR collector, alive for the life of the service. */
     private var alarmJob: Job? = null
 
+    /** Always-on ME/CFS HR pacing alert controller (>90s breach → vibrate every 15s until safe). */
+    private val pacingController by lazy { PacingAlertController(applicationContext) }
+    private var pacingJob: Job? = null
+    private var pacingPrefsJob: Job? = null
+
     private val ble get() = (application as NoopApplication).ble
     private val repo get() = (application as NoopApplication).repository
 
@@ -639,6 +644,21 @@ class WhoopConnectionService : Service() {
         // FGS is the only long-lived BLE collector, so this is what lets the smart move happen with the
         // app closed. If the service isn't running (user opted out of background) the hard deadline
         // still fires — that's the point of the fallback.
+        pacingPrefsJob?.cancel()
+        pacingPrefsJob = scope.launch {
+            com.noop.ui.PacingPrefs.revision.collect {
+                ble.setPacingRealtimeWanted(com.noop.ui.PacingPrefs.alertEnabled(this@WhoopConnectionService))
+            }
+        }
+
+        pacingJob?.cancel()
+        pacingJob = scope.launch {
+            ble.state.collect { state ->
+                val nowSec = System.currentTimeMillis() / 1000L
+                pacingController.onLiveState(state, nowSec) { loops -> ble.buzz(loops) }
+            }
+        }
+
         alarmJob?.cancel()
         alarmJob = scope.launch {
             val store = SmartAlarmStore.from(this@WhoopConnectionService)
@@ -745,11 +765,18 @@ class WhoopConnectionService : Service() {
     private var lastNotificationKey: String? = null
 
     private fun postNotification(state: LiveState, recoveryPct: Double? = null) {
+        val pacing = com.noop.ui.PacingLiveBus.status.value
+        // Quantize remaining PacePoints to 0.5-pt steps so the ongoing notification stays battery-friendly (#216).
+        val remainingHalf = pacing.pointsRemaining?.let { (it * 2.0).roundToInt() }
         val key = listOf(
             state.connected,
             state.backfilling,
             recoveryPct?.roundToInt(),
             state.batteryPct?.roundToInt(),
+            pacing.alertEnabled,
+            pacing.zone?.wire,
+            pacing.episodeActive,
+            remainingHalf,
             // The rendered TEXT depends on the locale, and a Service is never re-posted when the user
             // switches language — nothing above changes, so the notification would keep the previous
             // language until the connection or battery state happened to move. On a stable link with a
@@ -767,21 +794,36 @@ class WhoopConnectionService : Service() {
     }
 
     private fun buildNotification(state: LiveState, recoveryPct: Double?): Notification {
-        // #216: deliberately NO live BPM in the title. A per-beat-changing notification forces the
-        // foreground service to re-post (and wake the device) ~once a second all day, which is a real
-        // battery cost for a number nobody reads off the lock screen. The title now reflects only the
-        // connection / sync state, which changes rarely — see postNotification's dedup.
+        val pacing = com.noop.ui.PacingLiveBus.status.value
         val title = when {
             !state.connected   -> getString(R.string.fgs_title_reconnecting)
+            pacing.episodeActive -> getString(R.string.pacing_fgs_title_over_limit)
             state.backfilling  -> getString(R.string.fgs_title_syncing)
             else               -> getString(R.string.fgs_title_connected)
         }
         val detail = buildList {
-            add(
-                if (state.connected) getString(R.string.fgs_detail_streaming)
-                else getString(R.string.fgs_detail_keeping_link),
-            )
-            recoveryPct?.let { add(getString(R.string.fgs_detail_recovery, it.roundToInt())) }
+            if (state.connected && pacing.episodeActive) {
+                add(getString(R.string.pacing_fgs_detail_vibrating, pacing.exertionThresholdBpm))
+            } else if (state.connected && pacing.zone != null) {
+                val zoneLabel = when (pacing.zone) {
+                    com.noop.analytics.PacingZone.REST -> getString(R.string.pacing_zone_rest)
+                    com.noop.analytics.PacingZone.ACTIVITY -> getString(R.string.pacing_zone_activity)
+                    com.noop.analytics.PacingZone.EXERTION -> getString(R.string.pacing_zone_exertion)
+                }
+                add(zoneLabel)
+            } else {
+                add(
+                    if (state.connected) getString(R.string.fgs_detail_streaming)
+                    else getString(R.string.fgs_detail_keeping_link),
+                )
+            }
+            val rem = pacing.pointsRemaining
+            val bud = pacing.dailyBudget
+            if (rem != null && bud != null) {
+                add(getString(R.string.pacing_fgs_detail_budget, rem, bud))
+            } else {
+                recoveryPct?.let { add(getString(R.string.fgs_detail_recovery, it.roundToInt())) }
+            }
             state.batteryPct?.let { add(getString(R.string.fgs_detail_battery, it.roundToInt())) }
         }.joinToString("  ·  ")
 
@@ -866,6 +908,10 @@ class WhoopConnectionService : Service() {
     }
 
     override fun onDestroy() {
+        runCatching {
+            ble.setPacingRealtimeWanted(false)
+            pacingController.reset()
+        }
         if (bluetoothReceiverRegistered) {
             // unregisterReceiver throws if it was never registered; the flag guards that, and runCatching
             // covers the rare case the OS already reclaimed it.

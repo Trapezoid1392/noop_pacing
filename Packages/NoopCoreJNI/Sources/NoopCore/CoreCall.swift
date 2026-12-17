@@ -422,6 +422,8 @@ public enum CoreCall {
         if op.hasPrefix("profile."), let answer = await CoreProfile.run(op, args) { return answer }
         // The alert settings' decisions (Training Load alert, heart-rate ceiling) are pure too.
         if op.hasPrefix("alerts."), let answer = CoreAlerts.run(op, args) { return answer }
+        // ME/CFS health maintenance pacing (Visible-style PacePoints + Morning Stability auto-budget).
+        if op.hasPrefix("pacing."), let answer = CorePacing.run(op, args) { return answer }
         // The one message list (`AppMessages.swift`): words, adding and the list's marks, all pure.
         if op.hasPrefix("messages."), let answer = CoreMessages.run(op, args) { return answer }
         // The Sleep page's note while last night is not in yet, pure as well.

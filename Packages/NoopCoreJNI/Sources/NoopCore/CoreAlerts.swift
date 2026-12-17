@@ -41,7 +41,7 @@ enum CoreAlerts {
     // MARK: - Heart-rate ceiling
 
     struct StateWire: Encodable {
-        let recoverySince: Int?, lastWarningAt: Int?, lastSampleAt: Int?, warningCount: Int
+        let breachSince: Int?, recoverySince: Int?, lastWarningAt: Int?, lastSampleAt: Int?, warningCount: Int
         /// What the engine last ran with, so a changed ceiling, gate or frequency starts a fresh episode.
         let lastCeiling: Double?, lastGate: Bool, lastReminder: String?
     }
@@ -57,6 +57,8 @@ enum CoreAlerts {
         let loops: Int
         /// Whether a ceiling episode is running, which owns the wrist over lower-priority cues.
         let episodeActive: Bool
+        /// Continuous seconds spent above ceiling before the first warning in pacing mode.
+        let breachElapsedSec: Int
         let state: StateWire
     }
 
@@ -95,16 +97,20 @@ enum CoreAlerts {
         let reminderRaw = args["reminderMode"] as? String ?? HRCeilingReminderMode.standard.rawValue
         let reminder = HRCeilingReminderMode(rawValue: reminderRaw) ?? .standard
         let gate = args["gate"] as? Bool ?? false
+        let breachDwellSec = int("breachDwellSec") ?? HRCeilingAlertEngine.pacingBreachDwellSec
+        let pacingRepeatSec = int("repeatIntervalSec") ?? HRCeilingAlertEngine.pacingRepeatAfterSec
         guard let now = int("now"), let ceiling else {
-            let carried = StateWire(recoverySince: oldInt("recoverySince"), lastWarningAt: oldInt("lastWarningAt"),
+            let carried = StateWire(breachSince: oldInt("breachSince"), recoverySince: oldInt("recoverySince"),
+                                    lastWarningAt: oldInt("lastWarningAt"),
                                     lastSampleAt: oldInt("lastSampleAt"), warningCount: oldInt("warningCount") ?? 0,
                                     lastCeiling: (old["lastCeiling"] as? NSNumber)?.doubleValue,
                                     lastGate: old["lastGate"] as? Bool ?? false, lastReminder: old["lastReminder"] as? String)
             return CoreRead.json(CeilingAnswer(ceiling: ceiling, displayBpm: display, cue: nil, loops: 0,
-                                               episodeActive: carried.warningCount > 0, state: carried))
+                                               episodeActive: carried.warningCount > 0, breachElapsedSec: 0, state: carried))
         }
 
-        var engine = HRCeilingAlertEngine(state: .init(recoverySince: oldInt("recoverySince"), lastWarningAt: oldInt("lastWarningAt"),
+        var engine = HRCeilingAlertEngine(state: .init(breachSince: oldInt("breachSince"), recoverySince: oldInt("recoverySince"),
+                                                       lastWarningAt: oldInt("lastWarningAt"),
                                                        lastSampleAt: oldInt("lastSampleAt"), warningCount: oldInt("warningCount") ?? 0))
         // Any change of ceiling, gate or frequency starts a fresh episode; an old warning or reminder must never
         // carry into a newly selected zone, fixed value or workout-only activation.
@@ -113,7 +119,8 @@ enum CoreAlerts {
             engine.reset()
         }
         let bpm = int("bpm")
-        let cue = engine.update(now: now, bpm: bpm, ceilingBPM: ceiling, enabled: gate, reminderMode: reminder)
+        let cue = engine.update(now: now, bpm: bpm, ceilingBPM: ceiling, enabled: gate, reminderMode: reminder,
+                                breachDwellSec: breachDwellSec, pacingRepeatSec: pacingRepeatSec)
         let loops: Int
         switch cue {
         case .warning: loops = reminder == .everyTwoSeconds ? 1 : 3
@@ -124,7 +131,9 @@ enum CoreAlerts {
         return CoreRead.json(CeilingAnswer(
             ceiling: ceiling, displayBpm: display,
             cue: cue.map { $0 == .warning ? "warning" : "recovered" }, loops: loops, episodeActive: engine.episodeActive,
-            state: StateWire(recoverySince: next.recoverySince, lastWarningAt: next.lastWarningAt, lastSampleAt: next.lastSampleAt,
-                             warningCount: next.warningCount, lastCeiling: ceiling, lastGate: gate, lastReminder: reminder.rawValue)))
+            breachElapsedSec: engine.breachElapsedSec(now: now),
+            state: StateWire(breachSince: next.breachSince, recoverySince: next.recoverySince, lastWarningAt: next.lastWarningAt,
+                             lastSampleAt: next.lastSampleAt, warningCount: next.warningCount, lastCeiling: ceiling,
+                             lastGate: gate, lastReminder: reminder.rawValue)))
     }
 }
