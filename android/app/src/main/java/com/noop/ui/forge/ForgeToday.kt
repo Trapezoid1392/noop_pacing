@@ -549,6 +549,11 @@ fun ForgeTodayScreen(padding: PaddingValues, width: ForgeWidth, viewModel: AppVi
             )
             // OMRON connect -> Health Connect Blood Pressure card (Today only).
             if (shown == today) ForgeBloodPressureCard()
+            // ME/CFS PEM Crash & Daily Symptom Tracker (with 24–72h lookback & 30-day Clinician PDF export).
+            ForgePemCard(
+                shown = shown,
+                onExportClinicianPdf = { scope.launch { ClinicianSummaryPdf.exportAndShare(context) } },
+            )
             Hero(heroDay, width, onHold = { editingWidgets = true }, viewModel = viewModel,
                  // The rings keep more room under them than an ordinary section break, as on iOS, so the
                  // chamber reads as the page's head rather than as the first of a list.

@@ -1692,16 +1692,29 @@ private fun com.noop.ui.forge.ForgeColor.onboard(): androidx.compose.ui.graphics
 /** The expectation rows' colours in turn, as iOS's `ExpectationsStep.roles`. */
 private val EXPECTATION_ROLES = listOf("purple", "blue", "orange", "teal", "pink")
 
-/** The NOOP Forge mark the onboarding opens and closes with, as iOS's `ForgeWelcomeMark`. */
+/** The Noop-Pacing welcome mark the onboarding opens and closes with, matching the restful adaptive app icon. */
 @Composable
 private fun ForgeWelcomeMark(size: androidx.compose.ui.unit.Dp) {
-    val ember = com.noop.ui.forge.ForgeTokens.StrandPalette.forgeEmber.onboard()
+    val glow = androidx.compose.ui.graphics.Color(0xFF355E5A)
     val shape = RoundedCornerShape(size * 0.225f)
-    androidx.compose.foundation.Image(
-        painter = androidx.compose.ui.res.painterResource(R.drawable.forge_welcome_icon),
-        contentDescription = com.noop.ui.forge.BRAND,
-        modifier = Modifier.size(size).shadow(16.dp, shape, ambientColor = ember, spotColor = ember).clip(shape),
-    )
+    Box(
+        modifier = Modifier
+            .size(size)
+            .shadow(16.dp, shape, ambientColor = glow, spotColor = glow)
+            .clip(shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_pacing_background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+        )
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_pacing_foreground),
+            contentDescription = com.noop.ui.forge.BRAND,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
 }
 
 /** The symbol or number on a choice's colour: ink on the bright ones, where white stays under 3:1 (iOS `glyph`). */

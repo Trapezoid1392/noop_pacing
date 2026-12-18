@@ -9149,4 +9149,35 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="bp_history_meta" translatable="false">%1$s · PP %2$d</string>
     <string name="bp_delete" translatable="false">Delete reading</string>
     <string name="forge_ap_pacing" translatable="false">Restful Sage (Noop-Pacing)</string>
+
+    <!-- ME/CFS PEM Crash & Daily Symptom Tracker -->
+    <string name="pem_card_title" translatable="false">PEM &amp; SYMPTOM CHECK-IN</string>
+    <string name="pem_log_symptoms" translatable="false">Symptoms</string>
+    <string name="pem_hide_symptoms" translatable="false">Hide</string>
+    <string name="pem_level_0" translatable="false">No PEM</string>
+    <string name="pem_level_1" translatable="false">Mild</string>
+    <string name="pem_level_2" translatable="false">Moderate</string>
+    <string name="pem_level_3" translatable="false">Crash</string>
+    <string name="pem_lookback_title" translatable="false">24–72h Trigger Lookback</string>
+    <string name="pem_lookback_row" translatable="false">%1$dh ago: %2$.1f pts · %3$d min over limit</string>
+    <string name="pem_lookback_no_data" translatable="false">%1$dh ago: no pacing data recorded</string>
+    <string name="pem_lookback_pattern" translatable="false">30d pattern (%1$d crash days): avg peak %2$.1f pts 24–72h prior</string>
+    <string name="pem_sym_fatigue" translatable="false">Fatigue</string>
+    <string name="pem_sym_brain_fog" translatable="false">Brain Fog</string>
+    <string name="pem_sym_orthostatic" translatable="false">Orthostatic / Dizziness</string>
+    <string name="pem_sym_unrefreshing" translatable="false">Unrefreshing Sleep</string>
+    <string name="pem_sym_pain" translatable="false">Muscle / Joint Pain</string>
+    <string name="pem_sym_sensory" translatable="false">Light / Sound Sensitivity</string>
+    <string name="pem_30d_count" translatable="false">%1$d PEM day(s) in 30d</string>
+    <string name="clinician_pdf_button" translatable="false">30d Clinician PDF</string>
+
+    <!-- Home Screen Pacing Glance Widget -->
+    <string name="widget_pacing_name" translatable="false">Noop-Pacing Budget</string>
+    <string name="widget_pacing_desc" translatable="false">Shows remaining PacePoints, current HR pacing zone, and Morning Stability at a glance.</string>
+    <string name="widget_pacing_standby" translatable="false">Standby</string>
+    <string name="widget_pacing_remaining" translatable="false">%1$.1f / %2$.1f pts left</string>
+    <string name="widget_pacing_meta_full" translatable="false">Stability %1$d/5 · %2$d BPM</string>
+    <string name="widget_pacing_meta_stability" translatable="false">Morning Stability %1$d/5</string>
+    <string name="widget_pacing_meta_bpm" translatable="false">Live HR %1$d BPM</string>
+    <string name="widget_pacing_tap_to_open" translatable="false">Tap to open Noop-Pacing</string>
 </resources>

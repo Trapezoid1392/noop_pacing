@@ -128,10 +128,21 @@ internal fun ForgePacingHeroCard(
             )
         }
         summary = evaluated
+        withContext(Dispatchers.IO) {
+            com.noop.data.PemSymptomStore.snapshotPacingMetrics(
+                context = context,
+                dayKey = dayKey,
+                pointsUsed = evaluated.pointsUsed,
+                exertionMinutes = evaluated.exertionMinutes,
+                dailyBudget = evaluated.dailyBudget,
+                stabilityScore = evaluated.stability.score,
+            )
+        }
         if (isToday) {
             PacingLiveBus.update { prev ->
                 prev.copy(pointsUsed = evaluated.pointsUsed, dailyBudget = evaluated.dailyBudget)
             }
+            com.noop.widget.PacingGlanceWidget.refreshAll(context)
         }
     }
 

@@ -342,6 +342,18 @@
         <!-- Compact home-screen widget, offered as a separate picker entry so the existing 2x2 widget
              remains available unchanged. -->
         <receiver
+            android:name="com.noop.widget.PacingWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_pacing_name">
+            <intent-filter>
+                <action android:name="android.app.widget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.widget.provider"
+                android:resource="@xml/pacing_widget_info" />
+        </receiver>
+
+        <receiver
             android:name="com.noop.widget.NoopCompactWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_compact_name">
