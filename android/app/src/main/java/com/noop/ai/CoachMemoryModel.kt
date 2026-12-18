@@ -34,7 +34,7 @@ object CoachMemoryModel {
         val part = File(target.parentFile, "$FILE_NAME.part")
         return try {
             val request = okhttp3.Request.Builder().url(URL)
-                .header("User-Agent", "NOOP-Forge/1 (offline-first health app; coach memory model)").build()
+                .header("User-Agent", "Noop-Pacing/1 (offline-first health app; coach memory model)").build()
             val digest = MessageDigest.getInstance("SHA-256")
             okhttp3.OkHttpClient.Builder().readTimeout(120, TimeUnit.SECONDS).build()
                 .newCall(request).execute().use { response ->

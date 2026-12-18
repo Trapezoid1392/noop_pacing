@@ -218,7 +218,13 @@ fun ForgeSceneBackdrop(kind: ForgeBackdrop, modifier: Modifier = Modifier, conte
     }) {
         when {
             image -> BackgroundImageBackdrop(Modifier.matchParentSize())
-            plain -> if (ForgeDesign.preview && ForgeColorProfile.current == ForgeColorProfile.Ember) EmberAtmosphere()
+            plain -> if (ForgeDesign.preview) {
+                when (ForgeColorProfile.current) {
+                    ForgeColorProfile.Ember -> EmberAtmosphere()
+                    ForgeColorProfile.Pacing -> PacingAtmosphere(colors.dark)
+                    else -> Unit
+                }
+            }
             fullScene -> Box(Modifier.fillMaxWidth().height(SCENE_BEHIND_CARDS_HEIGHT)) {
                 Image(painter, contentDescription = null, contentScale = ContentScale.Crop,
                       alignment = Alignment.TopCenter, modifier = Modifier.matchParentSize(),
@@ -305,4 +311,29 @@ private fun BoxScope.EmberAtmosphere() {
     Box(Modifier.matchParentSize().background(Brush.radialGradient(
         listOf(Color(0xFFFFC77A).copy(alpha = 0.34f), Color.Transparent),
         center = Offset(540f, 0f), radius = 1100f)))
+}
+
+/**
+ * Calm twilight-sage atmosphere for the Noop-Pacing signature theme, echoing the launcher icon's
+ * soft moonlit mist glow in dark mode and gentle morning mist in light mode.
+ */
+@Composable
+private fun BoxScope.PacingAtmosphere(dark: Boolean) {
+    if (dark) {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+            0f to Color(0xFF355E5A).copy(alpha = 0.28f),
+            0.45f to Color(0xFF26474A).copy(alpha = 0.14f),
+            1f to Color.Transparent)))
+        Box(Modifier.matchParentSize().background(Brush.radialGradient(
+            listOf(Color(0xFFA7DACB).copy(alpha = 0.14f), Color.Transparent),
+            center = Offset(540f, 0f), radius = 1150f)))
+    } else {
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+            0f to Color(0xFFCDECE1).copy(alpha = 0.35f),
+            0.5f to Color(0xFFE1ECE7).copy(alpha = 0.16f),
+            1f to Color.Transparent)))
+        Box(Modifier.matchParentSize().background(Brush.radialGradient(
+            listOf(Color(0xFFA7DACB).copy(alpha = 0.22f), Color.Transparent),
+            center = Offset(540f, 0f), radius = 1100f)))
+    }
 }

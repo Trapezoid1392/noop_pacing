@@ -841,7 +841,7 @@
     <string name="l10n_notifications_settings_screen_voip_calls_96c5a102">VoIP calls</string>
     <string name="l10n_notifications_settings_screen_wrist_alerts_75581d51">Wrist alerts</string>
     <string name="l10n_notifications_settings_screen_wrist_delivery_needs_notification_access_so_2a14e784">Wrist delivery needs Notification Access so NOOP can read which apps notify you. Nothing leaves this device. Your choices are saved now and apply automatically once access is granted.</string>
-    <string name="l10n_onboarding_screen_a_private_window_into_your_recovery_b8dd2ff2">Your strap measures, NOOP Forge shows what to do with it. Everything stays on this phone.</string>
+    <string name="l10n_onboarding_screen_a_private_window_into_your_recovery_b8dd2ff2">Your strap measures, Noop-Pacing helps you pace your energy. Everything stays on this phone.</string>
     <string name="l10n_onboarding_screen_a_quick_word_before_you_connect_5a29015a">Before we connect</string>
     <string name="l10n_onboarding_screen_a_quiet_ongoing_status_97bf2a44">A quiet, ongoing status</string>
     <string name="l10n_onboarding_screen_about_you_5c4698b6">About you</string>
@@ -5164,7 +5164,7 @@
     <string name="food_products">%1$s products</string>
     <string name="food_update">Update</string>
     <string name="food_download">Download</string>
-    <string name="food_download_note">A download is a public file from the NOOP Forge release on GitHub. It carries nothing about you.</string>
+    <string name="food_download_note">A download is a public file from the Noop-Pacing release on GitHub. It carries nothing about you.</string>
     <string name="food_manifest_failed">The list of countries could not be loaded.</string>
     <string name="food_download_failed">The download did not work. The previous data is still there.</string>
     <string name="food_no_space">There is not enough free space on this phone.</string>
@@ -7744,8 +7744,8 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="fsp6_about_proto5">b-nnett/goose · WHOOP 5.0 protocol</string>
     <string name="fsp6_ack_intro">NOOP uses the following third-party content under its own licence. A licence in one domain (code, data, media) is not treated as a licence in another.</string>
     <string name="fsp6_ack_detail">Third-party content NOOP uses under its own licence.</string>
-    <string name="fsp6_ack_adopted_intro">NOOP Forge builds on NOOP by ryanbr and its contributors. These people\'s fixes and features were taken into NOOP Forge directly, from their own forks or their pull requests. ATTRIBUTION.md lists the sources.</string>
-    <string name="fsp6_ack_adopted_header">People whose work NOOP Forge adopted</string>
+    <string name="fsp6_ack_adopted_intro">Noop-Pacing builds on NOOP by ryanbr and its contributors. These people\'s fixes and features were taken into Noop-Pacing directly, from their own forks or their pull requests. ATTRIBUTION.md lists the sources.</string>
+    <string name="fsp6_ack_adopted_header">People whose work Noop-Pacing adopted</string>
     <string name="fsp6_ack_unavailable">The credits could not be loaded.</string>
     <string name="fsp6_ack_licence_missing">The licence text is not available in this build.</string>
     <string name="fsp6_help_tc_blurb">Turn on a test for the thing that\'s wrong, wear the strap, then tap “Report a bug with my log”. Your strap log, recalibrate, scheduled export and experimental probes all live here too.</string>
@@ -8141,9 +8141,9 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="fw_grams_of">%1$s / %2$s g</string>
     <string name="forge_help_title">Quick guide</string>
     <string name="forge_help_subtitle">Where things are and how they work</string>
-    <string name="onboarding_welcome_forge">Welcome to NOOP Forge</string>
-    <string name="onboarding_done_picture">From now on NOOP Forge learns what is normal for you. Your first week builds the baseline.</string>
-    <string name="onboarding_cta_enter_forge">Enter NOOP Forge</string>
+    <string name="onboarding_welcome_forge">Welcome to Noop-Pacing</string>
+    <string name="onboarding_done_picture">From now on Noop-Pacing learns what is normal for you. Your first week builds the baseline.</string>
+    <string name="onboarding_cta_enter_forge">Enter Noop-Pacing</string>
     <string name="forge_today_hidden_line">Today\'s advice is hidden until something changes.</string>
     <string name="corr_strong_with">Strongly with it</string>
     <string name="corr_strong_against">Strongly against it</string>
@@ -9148,4 +9148,5 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="bp_history_meta_src" translatable="false">%1$s · PP %2$d · %3$s</string>
     <string name="bp_history_meta" translatable="false">%1$s · PP %2$d</string>
     <string name="bp_delete" translatable="false">Delete reading</string>
+    <string name="forge_ap_pacing" translatable="false">Restful Sage (Noop-Pacing)</string>
 </resources>

@@ -1674,7 +1674,7 @@ internal fun FoodExtrasCards() {
 
 private fun fetchManifest(): List<OfferedPack>? = runCatching {
     val request = okhttp3.Request.Builder().url(PACKS_BASE + "manifest.json")
-        .header("User-Agent", "NOOP-Forge/1 (offline-first health app; food search)").build()
+        .header("User-Agent", "Noop-Pacing/1 (offline-first health app; food search)").build()
     okhttp3.OkHttpClient().newCall(request).execute().use { response ->
         if (!response.isSuccessful) return null
         val json = org.json.JSONObject(response.body?.string() ?: return null)
@@ -1691,7 +1691,7 @@ private fun downloadPack(context: android.content.Context, pack: OfferedPack): S
     val target = java.io.File(context.cacheDir, "food-pack-${pack.country}.zip")
     return try {
         val request = okhttp3.Request.Builder().url(PACKS_BASE + pack.file)
-            .header("User-Agent", "NOOP-Forge/1 (offline-first health app; food search)").build()
+            .header("User-Agent", "Noop-Pacing/1 (offline-first health app; food search)").build()
         okhttp3.OkHttpClient.Builder().readTimeout(120, java.util.concurrent.TimeUnit.SECONDS).build()
             .newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return "download"

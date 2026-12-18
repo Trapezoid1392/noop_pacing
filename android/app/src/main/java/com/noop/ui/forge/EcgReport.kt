@@ -60,7 +60,7 @@ internal object EcgReport {
         var y = MARGIN + 16
         canvas.drawText(uiString(R.string.forge_ecg_reading), MARGIN, y, text(20f, bold = true))
         y += 20
-        canvas.drawText("NOOP Forge · WHOOP MG · $dateTime", MARGIN, y, text(10f, Color.DKGRAY))
+        canvas.drawText("Noop-Pacing · WHOOP MG · $dateTime", MARGIN, y, text(10f, Color.DKGRAY))
         y += 26
         canvas.drawText(r.title, MARGIN, y, text(15f, bold = true))
         y += 22

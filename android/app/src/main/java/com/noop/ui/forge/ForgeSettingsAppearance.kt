@@ -186,6 +186,7 @@ import kotlinx.coroutines.launch
 
 internal val ForgeColorProfile.settingsLabelRes: Int
     get() = when (this) {
+        ForgeColorProfile.Pacing -> R.string.forge_ap_pacing
         ForgeColorProfile.Colorful -> R.string.forge_ap_colorful
         ForgeColorProfile.Stone -> R.string.forge_ap_stone
         ForgeColorProfile.Slate -> R.string.forge_ap_slate

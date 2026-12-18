@@ -75,13 +75,18 @@ private fun ForgeColor.pick(dark: Boolean) = Color(if (dark) this.dark else this
  * neutral greys and white cards, the default), and the calm Stone, Slate and Sage. Same key and values as iOS.
  */
 enum class ForgeColorProfile(val raw: String) {
-    Colorful("colorful"), Stone("stone"), Slate("slate"), Sage("sage"), Ember("ember");
+    Pacing("pacing"), Colorful("colorful"), Stone("stone"), Slate("slate"), Sage("sage"), Ember("ember");
 
     internal class Chrome(val canvas: ForgeColor, val surface: ForgeColor, val surfaceTop: ForgeColor, val inset: ForgeColor,
                           val border: ForgeColor, val divider: ForgeColor, val accent: ForgeColor?,
                           val onAccent: ForgeColor? = null)
 
     internal val chrome: Chrome get() = when (this) {
+        // Noop-Pacing signature restful palette derived from the Twilight Sage launcher icon:
+        // Low-glare soft morning mist in Light, deep twilight teal in Dark, calm sage / seafoam accents.
+        Pacing -> Chrome(ForgeColor(0xFFEEF4F1, 0xFF122328), ForgeColor(0xFFF7FAF8, 0xFF193138), ForgeColor(0xFFFAFDFB, 0xFF203C42),
+                         ForgeColor(0xFFE1ECE7, 0xFF26474A), ForgeColor(0xFFA8C0B8, 0xFF3B5F61), ForgeColor(0xFFA8C0B8, 0xFF3B5F61),
+                         ForgeColor(0xFF355E5A, 0xFFA7DACB), ForgeColor(0xFFF7F5EE, 0xFF122328))
         Colorful -> Chrome(ForgeColor(0xFFF2F2F7, 0xFF000000), ForgeColor(0xFFFFFFFF, 0xFF1C1C1E), ForgeColor(0xFFFFFFFF, 0xFF1F1F21),
                            ForgeColor(0xFFE9E9EE, 0xFF2C2C2E), ForgeColor(0xFFAEAEB2, 0xFF636366), ForgeColor(0xFFAEAEB2, 0xFF636366), null)
         Stone -> Chrome(ForgeColor(0xFFF4EFE8, 0xFF0A0D12), ForgeColor(0xFFFFFDFA, 0xFF161A20), ForgeColor(0xFFFFFDFA, 0xFF191E25),
@@ -101,10 +106,10 @@ enum class ForgeColorProfile(val raw: String) {
 
     companion object {
         const val KEY = "noop.forgeDesign.colorProfile"
-        fun resolve(raw: String?) = entries.firstOrNull { it.raw == raw } ?: Colorful
+        fun resolve(raw: String?) = entries.firstOrNull { it.raw == raw } ?: Pacing
 
         /** Observed by [ForgeTheme], so a new profile redraws every screen at once. */
-        var current by mutableStateOf(Colorful)
+        var current by mutableStateOf(Pacing)
             private set
 
         fun load(context: android.content.Context) {
