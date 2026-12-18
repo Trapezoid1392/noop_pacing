@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restful adaptive launcher background for Noop-Pacing: soft twilight sage-to-deep-teal gradient
+     with a gentle moonlit aura for a calm, low-glare health-maintenance feel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="14"
+                android:startY="6"
+                android:endX="94"
+                android:endY="104"
+                android:startColor="#355E5A"
+                android:centerColor="#26474A"
+                android:endColor="#193138" />
+        </aapt:attr>
+    </path>
+    <!-- Soft radial mist glow behind the center emblem -->
+    <path android:pathData="M54,12 A42,42 0 1,1 53.99,12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="50"
+                android:gradientRadius="42"
+                android:startColor="#33B7E4D4"
+                android:endColor="#00B7E4D4" />
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restful adaptive foreground for Noop-Pacing: a calm energy-envelope halo cradling a gentle
+     resting wave and serene sage leaf, sized inside the 66dp adaptive safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft outer calm-breath halo -->
+    <path
+        android:pathData="M54,25 A29,29 0 1,1 53.99,25 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#40CBEADF"
+        android:strokeWidth="1.6" />
+
+    <!-- Primary gentle energy-envelope arc (open calm crescent ring) -->
+    <path
+        android:pathData="M34.5,39.5 A24,24 0 1,0 73.5,39.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#A7DACB"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+
+    <!-- Serene botanical resting leaf nestled at the top of the arc -->
+    <path
+        android:pathData="M54,28 C61,30 63.5,37 54,43 C44.5,37 47,30 54,28 Z"
+        android:fillColor="#CDECE1" />
+    <path
+        android:pathData="M54,31.5 L54,41.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#2B5252"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+
+    <!-- Gentle slow-rhythm pacing wave across the heart of the circle -->
+    <path
+        android:pathData="M33,57 C39,57 41.5,51 46,51 C50.5,51 51.5,63 56,63 C60.5,63 63,54 68,54 C71,54 73,57 75,57"
+        android:fillColor="#00000000"
+        android:strokeColor="#F7F5EE"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Subtle warm resting pebble dot below the wave -->
+    <path
+        android:pathData="M54,70.5 A2.2,2.2 0 1,1 53.99,70.5 Z"
+        android:fillColor="#E9D8A6" />
+</vector>
