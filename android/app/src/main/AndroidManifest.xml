@@ -109,6 +109,8 @@
     <uses-permission android:name="android.permission.health.READ_SLEEP" />
     <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
     <uses-permission android:name="android.permission.health.READ_RESPIRATORY_RATE" />
+    <!-- Blood pressure synced from OMRON connect (e.g. Evolv BP7000) via Android Health Connect. Read-only, on-device. -->
+    <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE" />
     <!-- Health Connect writeback (optional, opt-in, default OFF): lets NOOP contribute its
          on-device computed nightly metrics so other apps can read them. Only what NOOP itself
          computed from the strap is written — imported data is never echoed back. -->

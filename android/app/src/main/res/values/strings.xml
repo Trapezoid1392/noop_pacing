@@ -9106,4 +9106,46 @@ Plotting each series as change from its own first reading puts them on one scale
     <string name="pacing_step_minus_one" translatable="false">-1 pt</string>
     <string name="pacing_step_plus_one" translatable="false">+1 pt</string>
     <string name="pacing_pts_value" translatable="false">%.1f pts</string>
+
+    <!-- Blood Pressure (OMRON connect via Health Connect) -->
+    <string name="bp_card_title" translatable="false">BLOOD PRESSURE</string>
+    <string name="bp_sheet_title" translatable="false">Blood Pressure</string>
+    <string name="bp_reading_pair" translatable="false">%1$d / %2$d</string>
+    <string name="bp_reading_pair_mmhg" translatable="false">%1$d / %2$d mmHg</string>
+    <string name="bp_unit_mmhg" translatable="false">mmHg</string>
+    <string name="bp_single_mmhg" translatable="false">%1$d mmHg</string>
+    <string name="bp_stamp_with_source" translatable="false">%1$s · %2$s</string>
+    <string name="bp_pulse_pressure" translatable="false">PP %1$d mmHg</string>
+    <string name="bp_pulse_pressure_narrow" translatable="false">Narrow PP %1$d mmHg</string>
+    <string name="bp_cat_low" translatable="false">Low BP</string>
+    <string name="bp_cat_normal" translatable="false">Normal</string>
+    <string name="bp_cat_elevated" translatable="false">Elevated</string>
+    <string name="bp_cat_stage1" translatable="false">Stage 1</string>
+    <string name="bp_cat_stage2" translatable="false">Stage 2</string>
+    <string name="bp_connect_blurb" translatable="false">Connect Health Connect to automatically sync blood pressure readings from OMRON connect.</string>
+    <string name="bp_empty_waiting_omron" translatable="false">Connected to Health Connect. Take a reading in OMRON connect and it will appear here automatically.</string>
+    <string name="bp_connect_action" translatable="false">Connect Health Connect</string>
+    <string name="bp_sync_now" translatable="false">Sync now</string>
+    <string name="bp_syncing" translatable="false">Syncing…</string>
+    <string name="bp_open_history" translatable="false">History</string>
+    <string name="bp_sync_section_title" translatable="false">OMRON connect Sync</string>
+    <string name="bp_omron_setup_guide" translatable="false">In OMRON connect: Profile → App Settings → Share data with other apps → Health Connect → Allow Blood Pressure.</string>
+    <string name="bp_hc_unavailable" translatable="false">Health Connect is not available on this device.</string>
+    <string name="bp_last_synced" translatable="false">Last synced: %1$s</string>
+    <string name="bp_add_manual" translatable="false">Add manual</string>
+    <string name="bp_cancel" translatable="false">Cancel</string>
+    <string name="bp_systolic_label" translatable="false">Systolic</string>
+    <string name="bp_diastolic_label" translatable="false">Diastolic</string>
+    <string name="bp_save_reading" translatable="false">Save reading</string>
+    <string name="bp_trend_title" translatable="false">Trend</string>
+    <string name="bp_window_days" translatable="false">%1$d days</string>
+    <string name="bp_legend_sys" translatable="false">Systolic</string>
+    <string name="bp_legend_ref" translatable="false">120 / 80 ref</string>
+    <string name="bp_legend_dia" translatable="false">Diastolic</string>
+    <string name="bp_trend_empty" translatable="false">Take at least 2 readings to see your systolic and diastolic trend.</string>
+    <string name="bp_history_title" translatable="false">Recent Readings</string>
+    <string name="bp_history_empty" translatable="false">No blood pressure readings yet.</string>
+    <string name="bp_history_meta_src" translatable="false">%1$s · PP %2$d · %3$s</string>
+    <string name="bp_history_meta" translatable="false">%1$s · PP %2$d</string>
+    <string name="bp_delete" translatable="false">Delete reading</string>
 </resources>

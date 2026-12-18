@@ -547,6 +547,8 @@ fun ForgeTodayScreen(padding: PaddingValues, width: ForgeWidth, viewModel: AppVi
                 viewModel = viewModel,
                 onOpenSettings = { helpSettingsSub = ForgeSettingsSub.Pacing },
             )
+            // OMRON connect -> Health Connect Blood Pressure card (Today only).
+            if (shown == today) ForgeBloodPressureCard()
             Hero(heroDay, width, onHold = { editingWidgets = true }, viewModel = viewModel,
                  // The rings keep more room under them than an ordinary section break, as on iOS, so the
                  // chamber reads as the page's head rather than as the first of a list.
